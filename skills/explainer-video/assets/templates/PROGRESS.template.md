@@ -2,6 +2,7 @@
 
 ## 專案資訊
 - 主題：
+- 頻道名稱：
 - 目標長度：
 - 講法風格檔：
 - 視覺風格：
@@ -49,11 +50,10 @@
 - [ ] 口語段落稿 script.md（笑點標好 `<!-- 笑點：類型 -->`）
 - [ ] narrative_check.py script.md 沒有錯誤、笑點間隔不超過兩分鐘
 - [ ] voice_check.py script.md 沒有警告（有保留的要寫理由）
-- [ ] 切成字幕行
-- [ ] 標好觸發詞與強調詞
 - [ ] 使用者確認
 
 ## Phase 3 分鏡
+- [ ] 切成字幕行、標好觸發詞與強調詞
 - [ ] beats.md（含推導步驟、概念欄）
 - [ ] beats.json（beats_md_to_json.py）
 - [ ] narrative_check.py 沒有錯誤

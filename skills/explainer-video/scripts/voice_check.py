@@ -4,7 +4,7 @@
 用法：
   python3 voice_check.py script.md [--baseline ../assets/distill/voice-baseline.json]
 
-只看口語段落（遇到 `# 第二部分`／`# 字幕行`／`# 自我檢查` 就停），去掉標題、引用、表格、註解與標記符號。
+只看口語段落（遇到含「第二部分」「字幕行」「自我檢查」「長度估算」「格式說明」的標題就停），去掉標題、引用、表格、註解與標記符號。
 兩類標記（詞表在 voice-baseline.json 的 markers，由 voice_baseline.py 從參考逐字稿算出基準帶）：
   voice：參考講者常用的說法。低於參考的第一四分位（p25）→ 警告「太書面」
   tic  ：我們的稿子常見、參考講者幾乎不用的說法。高於參考 p75 的 2 倍（至少每萬字 3）且至少 3 次 → 警告「AI 腔／skill 腔」

@@ -5,7 +5,7 @@
 | 檔案 | 內容 |
 |---|---|
 | [_template.md](_template.md) | 空白範本。自己定義風格，或蒸餾別人的風格時都用它 |
-| [xiaobai-debug.md](xiaobai-debug.md) | 從 10 部架構講解影片蒸餾出來的風格，附逐字稿證據與檢驗結果 |
+| [xiaobai-debug.md](xiaobai-debug.md) | 從同一位創作者 28 部影片蒸餾出來的風格（句型數字來自其中 10 部架構講解片），附證據與檢驗結果 |
 
 ## 怎麼選
 

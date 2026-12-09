@@ -165,7 +165,7 @@ python3 "$SKILL_DIR/scripts/distill_stats.py" distill/
 | [script-writing.md](references/script-writing.md) | 概念型 Phase 2：推導式腳本與短句規則 |
 | [teaching-moves.md](references/teaching-moves.md) | 畫面層核心：教學招式、常駐主角圖 |
 | [beat-sheet.md](references/beat-sheet.md) | 概念型 Phase 3：分鏡格式、完整範例、檢查清單 |
-| [narrative-styles/](narrative-styles/README.md) | 講法風格檔（範本、一份從 28 部架構講解片蒸餾出的範例） |
+| [narrative-styles/](narrative-styles/README.md) | 講法風格檔（範本、一份從同一位創作者 28 部影片蒸餾出的範例） |
 | [modules/](modules/_format.md) | 解釋模組：快取、預寫日誌、資料頁與索引 |
 | [engagement.md](references/engagement.md) | 時事型：讓人看下去（5 個頻道 23 支片歸納） |
 | [news-structure.md](references/news-structure.md) | 時事型：五種類型的骨架、鉤子四步、收尾 |
