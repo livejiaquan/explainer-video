@@ -43,15 +43,36 @@ def units(s):
     return len(re.findall(r'[一-鿿]', s)) + len(re.findall(r'[A-Za-z0-9.%]+', s))
 
 
+S2T_SWIFT = '''import Foundation
+let d = FileHandle.standardInput.readDataToEndOfFile()
+let s = NSMutableString(string: String(data: d, encoding: .utf8) ?? "")
+CFStringTransform(s, nil, "Simplified-Traditional" as CFString, false)
+print(s)'''
+_warned = []
+
+
 def to_tw(s):
-    try:
+    """whisper 常輸出簡體；有 opencc 用 opencc，macOS 沒裝就用內建 ICU（swift），都沒有就原樣比對。"""
+    import shutil
+    if shutil.which('opencc'):
         r = subprocess.run(['opencc', '-c', 's2tw'], input=s, capture_output=True, text=True)
         return r.stdout if r.returncode == 0 else s
-    except FileNotFoundError:
-        return s
+    if shutil.which('swift'):
+        tmp = Path(tempfile.gettempdir()) / 'narrate_s2t.swift'
+        tmp.write_text(S2T_SWIFT)
+        r = subprocess.run(['swift', str(tmp)], input=s.encode(), capture_output=True, timeout=600)
+        return r.stdout.decode().rstrip('\n') if r.returncode == 0 else s
+    if not _warned:
+        _warned.append(1)
+        print('警告：沒有 opencc 也沒有 swift，簡體辨識結果不轉繁體，相似度會偏低', file=sys.stderr)
+    return s
 
 
 def norm(s):
+    """比對前：阿拉伯數字轉國字（稿子給 TTS 的是國字，whisper 聽回來是數字）、簡轉繁、去標點。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from make_beats import num_to_zh
+    s = re.sub(r'\d[\d,]*(?:\.\d+)?', lambda m: num_to_zh(m.group(0)), s)
     return PUNCT.sub('', to_tw(s)).lower()
 
 
@@ -192,7 +213,8 @@ def main():
                     os.unlink(tf.name)
                 if score is None or score >= a.min_score:
                     break
-                print(f'  第 {i + 1} 塊相似度 {score:.2f}，重抽…', flush=True)
+                if attempt < a.retries:
+                    print(f'  第 {i + 1} 塊相似度 {score:.2f}，重抽…', flush=True)
             os.replace(best[1], wav)
             entry.update({'score': best[0], 'heard': best[2], 'usage': best[3]})
         else:
