@@ -1,0 +1,51 @@
+{
+ "fps": 30,
+ "beats": [
+  {
+   "id": "b01",
+   "text": "你維護一個商品服務",
+   "section": "鉤子",
+   "step": "鉤子",
+   "move": "M11"
+  },
+  {
+   "id": "b02",
+   "text": "Buffer Pool 是什麼？",
+   "section": "推導：Buffer Pool 是什麼？",
+   "step": "標題",
+   "concept": "Buffer Pool",
+   "move": "M1"
+  },
+  {
+   "id": "b03",
+   "text": "每次都讀磁碟太慢了",
+   "trigger": "磁碟",
+   "section": "推導：Buffer Pool 是什麼？",
+   "step": "問題",
+   "concept": "Buffer Pool",
+   "move": "M12"
+  },
+  {
+   "id": "b04",
+   "text": "這塊記憶體就叫{Buffer Pool}",
+   "section": "推導：Buffer Pool 是什麼？",
+   "step": "定義",
+   "concept": "Buffer Pool",
+   "move": "M6"
+  },
+  {
+   "id": "b05",
+   "text": "怎樣才能在不增加{GPU}的前提下",
+   "section": "推導：……",
+   "step": "直覺",
+   "concept": "……",
+   "move": "M2",
+   "cues": [
+    {
+     "name": "cross",
+     "word": "前提下"
+    }
+   ]
+  }
+ ]
+}

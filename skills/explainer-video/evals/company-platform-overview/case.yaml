@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: company-platform-overview
+expected_outcome: |
+  lesson.md 以 SOURCES.md 的公司文件為依據；script.md 用一般 IT 人員聽得懂的口語，從最簡陋的起點推導出整個平台（vLLM、Open WebUI、LiteLLM、SearXNG），沒有提到國網或 HPC，沒有 IP、主機名稱或金鑰，推算值有標明，沒有公式腔。
+context:
+  scaffold_script: place-files.sh

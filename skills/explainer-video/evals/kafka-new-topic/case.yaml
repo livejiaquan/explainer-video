@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kafka-new-topic
+expected_outcome: |
+  lesson.md 有推導鏈與來源；script.md 是自然的口語推導：第一個概念直接回應鉤子的痛點，名字在機制之後出現，沒有公式腔，技術說法有來源。

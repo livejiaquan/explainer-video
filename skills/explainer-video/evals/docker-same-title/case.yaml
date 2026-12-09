@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: docker-same-title
+expected_outcome: |
+  lesson.md 有推導鏈與來源；script.md 是自然的口語推導：第一個概念直接回應鉤子的痛點，概念依觀眾自然會問的順序推進，名字在機制之後出現，回答了標題的三個問題，沒有公式腔。
