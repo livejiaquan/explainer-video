@@ -10,10 +10,13 @@
 
 稿子格式：一章一個 `## 標題` 段落；`> ` 開頭的行、HTML 註解、`[c3]` 這種查證編號都不念、不上字幕；`⏸` 是給 TTS 的停頓記號，字幕拿掉。
 
+beat id 是 b001 這種三位數（時事片常有一兩百拍）；程式碼裡照 beats.json 的 id 引用即可。
+
 narration.txt 是給 TTS 的版本：百分比寫成「百分之」、大數字寫成國字（TTS 常把「121 億」念成「121」），字幕照原稿。
 """
 import argparse
 import json
+import pathlib
 import re
 import sys
 
@@ -74,6 +77,7 @@ def spoken(text):
                lambda m: num_to_zh(m.group(1)) + m.group(2) + (m.group(3) or ''), t)
     t = re.sub(r'(?<![\d.])(\d{1,3}(?:,\d{3})+|\d{4,})(?!\s*年)(?![\d.])',
                lambda m: num_to_zh(m.group(1)), t)
+    t = re.sub(r'(?<=[一-鿿，。、！？：；])\s+(?=[一-鿿])', '', t)  # 轉完國字後殘留的空格
     return t
 
 
@@ -141,7 +145,7 @@ def main():
         a.keep = re.compile(a.keep)
 
     text = open(a.script, encoding='utf-8').read()
-    blocks = text.split('\n## ')
+    blocks = re.split(r'(?m)^## ', text)
     if len(blocks) < 2:
         sys.exit('稿子要用 `## 標題` 分章，至少一章')
     beats, paras = [], []
@@ -160,6 +164,8 @@ def main():
                 line = line.strip()
                 if line:
                     beats.append({'id': f'b{len(beats) + 1:03d}', 'section': section, 'text': line})
+    for outp in (a.beats_out, a.narration_out):
+        pathlib.Path(outp).parent.mkdir(parents=True, exist_ok=True)
     json.dump({'beats': beats}, open(a.beats_out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     narration = '\n\n'.join(paras)
     if not a.no_spoken_numbers:

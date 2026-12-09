@@ -43,11 +43,11 @@ description: 用在要做「有旁白的解說影片」的時候，不限題材�
    安裝前先問使用者；全自動模式下裝在專案層級（不加 `-g`），並記在 `PROGRESS.md`。
 2. `ffmpeg`／`ffprobe`、Python 3（`numpy`、`Pillow`）。
 3. **旁白**：預設用 Gemini TTS（`scripts/narrate_gemini.py`，要一把 Gemini API key；免費方案每天有次數上限，一支 9 分鐘的片約 8 次呼叫）。沒有 key 時：使用者自己錄、`edge-tts`，或先做無聲版。細節見 [references/sync-and-audio.md](references/sync-and-audio.md)。
-4. **逐字時間戳**：`whisper-cli`（whisper.cpp）加一個 ggml 模型（中文建議 `large-v3-turbo` 或 `medium` 以上）。沒有模型時先問使用者要不要下載。
+4. **逐字時間戳**：`whisper-cli`（whisper.cpp）加一個 ggml 模型（中文建議 `ggml-large-v3-turbo.bin`，約 1.6 GB，從 Hugging Face 的 `ggerganov/whisper.cpp` 下載，放在使用者指定的資料夾，下面指令的 `<ggml模型>` 就是它的路徑）。沒有模型時先問使用者要不要下載。
 
 ## 全自動模式
 
-使用者授權全程自動時，所有「讓使用者確認」的地方改成自己判斷後繼續，並在 `PROGRESS.md` 的決策紀錄寫下決定與理由。招牌句（金句、收尾、頻道招呼）也由自己提出並記錄，交付時提醒使用者換成自己的版本。
+使用者授權全程自動時，所有「讓使用者確認」的地方改成自己判斷後繼續，並在 `PROGRESS.md` 的決策紀錄寫下決定與理由。招牌句（金句、收尾、頻道招呼）也由自己提出並記錄，交付時提醒使用者換成自己的版本。要下載東西時：whisper 模型、OFL 授權的字型可以直接下載並記在 `PROGRESS.md`；別人的照片和配樂不下載，照片用自己畫的圖卡代替、配樂用 `music_bed.py` 合成。
 
 ## 進度紀錄（每次接手先做）
 
@@ -64,30 +64,32 @@ description: 用在要做「有旁白的解說影片」的時候，不限題材�
 
 ### 製作階段（兩種類型共用）
 
-#### 1. 旁白
+`PROGRESS.md` 範本和參考文件裡的 Phase 4～6 就是這三段。
+
+#### Phase 4：旁白與時間軸
+
+**旁白。**
 
 讀 [references/sync-and-audio.md](references/sync-and-audio.md)（來源怎麼選、怎麼合成）和 [references/audio-pacing.md](references/audio-pacing.md)（節奏：停頓短而密、不能有全靜音、要有配樂底）。
 
 ```bash
-python3 "$SKILL_DIR/scripts/narrate_gemini.py" narration.txt audio/ --voice Algieba --whisper <ggml模型> --dry-run   # 先看會切幾塊、呼叫幾次
-python3 "$SKILL_DIR/scripts/narrate_gemini.py" narration.txt audio/ --voice Algieba --whisper <ggml模型>
-python3 "$SKILL_DIR/scripts/audio_check.py" audio/narration.wav --text narration.txt
+python3 "$SKILL_DIR/scripts/narrate_gemini.py" audio/narration.txt audio/ --voice Algieba --whisper <ggml模型> --dry-run   # 先看會切幾塊、呼叫幾次
+python3 "$SKILL_DIR/scripts/narrate_gemini.py" audio/narration.txt audio/ --voice Algieba --whisper <ggml模型>
+python3 "$SKILL_DIR/scripts/audio_check.py" audio/narration.wav --text audio/narration.txt
 ```
 
-`narration.txt` 是給 TTS 念的版本（大數字寫國字、少見字改好念的寫法），字幕照原稿。`audio_check.py` 量語速、停頓、響度，和 audio-pacing.md 的目標差太多就重做，不要靠加速補。配樂用 `music_bed.py` 自己合成再 sidechain 壓在旁白下，混法見 audio-pacing.md。
+`audio/narration.txt` 是給 TTS 念的版本（大數字寫國字、少見字改好念的寫法），字幕照原稿；時事片由 `make_beats.py` 產出，概念片從 `beats.json` 組回段落。`audio_check.py` 量語速、停頓、響度，和 audio-pacing.md 的目標差太多就重做，不要靠加速補。配樂用 `music_bed.py` 自己合成再 sidechain 壓在旁白下，混法見 audio-pacing.md。
 
-#### 2. 逐字時間
+**逐字時間。**
 
 ```bash
 python3 "$SKILL_DIR/scripts/word_timestamps.py" audio/narration.wav --model <ggml模型> --out words.json
 ```
 
-#### 3. 分鏡 → 時間軸
-
-分鏡檔 `beats.json` 每句一拍，兩種類型來源不同：
+**分鏡 → 時間軸。** 分鏡檔 `beats.json` 每句一拍，兩種類型來源不同：
 
 - 概念講解：手寫 `beats.md`（每句的畫面招式、狀態差異），`python3 "$SKILL_DIR/scripts/beats_md_to_json.py" beats.md beats.json`。
-- 時事解讀：直接從稿子切，`python3 "$SKILL_DIR/scripts/make_beats.py" script.md beats.json audio/narration.txt`（同時產出給 TTS 的全文）。
+- 時事解讀：直接從稿子切，`python3 "$SKILL_DIR/scripts/make_beats.py" script.md beats.json audio/narration.txt`（同時產出給 TTS 的全文；id 是 `b001` 這種三位數）。
 
 ```bash
 python3 "$SKILL_DIR/scripts/align_beats.py" beats.json words.json --fps 30 --out src/timeline.ts --json timeline.json
@@ -95,7 +97,7 @@ python3 "$SKILL_DIR/scripts/align_beats.py" beats.json words.json --fps 30 --out
 
 輸出每個 beat 的 `start`、`trigger`（主要變化，預設句首）與 `cues`（句中的第二個變化）。程式碼一律用 beat id 引用（`'b05'`、`'b02.cross'`），不要手填幀號。改了旁白就重跑對齊，程式碼不用改。
 
-#### 4. 畫面
+#### Phase 5：畫面
 
 讀 [references/stage-system.md](references/stage-system.md)。把 `assets/stage/` 複製進 Remotion 專案的 `src/stage/`，寫法是**宣告每個元素在各個 beat 的狀態**，轉場由 `useTrack` 自動補：
 
@@ -106,9 +108,9 @@ const bottom = useTrack(tl, [
 ]);
 ```
 
-每一刻用什麼元素，看那一刻畫面的工作，和風格無關：[references/visual-elements.md](references/visual-elements.md)。視覺風格：概念講解預設像素風（[references/style-kit.md](references/style-kit.md)）；時事解讀用 `assets/news-kit/` 的新聞元件（[references/visual-grammar.md](references/visual-grammar.md)），兩者共用 `stage/` 的時間軸引擎。**畫面要一直在動**：目標畫面在動 ≥ 25％、明顯變化 ≥ 8 次／分。
+每一刻用什麼元素，看那一刻畫面的工作，和風格無關：[references/visual-elements.md](references/visual-elements.md)。視覺風格：概念講解預設像素風（[references/style-kit.md](references/style-kit.md)）；時事解讀用 `assets/news-kit/` 的新聞元件（[references/visual-grammar.md](references/visual-grammar.md)），兩者共用 `stage/` 的時間軸引擎。**畫面要一直在動**：目標畫面在動 ≥ 25％、明顯變化 ≥ 8 次／分；時事片另加照片畫面 ≥ 50％。
 
-#### 5. 檢查
+#### Phase 6：檢查與上架
 
 概念講解讀 [references/qa-checklist.md](references/qa-checklist.md)，時事解讀讀 [references/news-qa.md](references/news-qa.md)。至少要做：
 
@@ -119,9 +121,7 @@ const bottom = useTrack(tl, [
 
 依官方 skill 的建議，先開 Studio 預覽給使用者看，使用者明確要求時才輸出成片。
 
-#### 6. 上架
-
-時事片產出 `publish.md`（[references/news-publish.md](references/news-publish.md)：標題、說明欄、章節時間、資料與圖片來源、免責）。概念片有要上傳時也照這份寫。上傳由使用者自己按。
+上架：時事片產出 `publish.md`（[references/news-publish.md](references/news-publish.md)：標題、說明欄、章節時間、資料與圖片來源、免責），章節時間用 `python3 "$SKILL_DIR/scripts/chapter_times.py" timeline.json` 算。概念片有要上傳時也照這份寫。上傳由使用者自己按。
 
 ## B. 拆解參考影片（畫面）
 
@@ -204,6 +204,7 @@ python3 "$SKILL_DIR/scripts/distill_stats.py" distill/
 | `scripts/align_beats.py` | `beats.json` + `words.json` → 每個 beat 的 start／trigger 幀 |
 | `scripts/beat_stills.py` | 依 timeline 在每個 beat 觸發後截圖並排成聯絡表 |
 | `scripts/video_metrics.py` | 量成片：畫面在動、變化/分、照片畫面、最小聲、停頓 |
+| `scripts/chapter_times.py` | 從 `timeline.json` 算每章第一拍的時間，印成說明欄用的章節時間 |
 | `scripts/analyze_reference.py` | B：換場點、活躍區間、聯絡表、連續幀、配色 |
 | `scripts/compare_video.py` | B：兩支影片並排，並分段計算 SSIM |
 | `scripts/transcribe_batch.py` | C：批次轉逐字稿 |

@@ -10,6 +10,7 @@
 | 使用者自己錄 | 照 `beats.md` 的旁白欄念，一句一口氣 | 句與句之間留約 0.2 秒空白，對齊比較準 |
 | edge-tts | `edge-tts --voice zh-TW-HsiaoChenNeural --text "…" --write-media narration.mp3` | 免費、不用 key；先問使用者要不要安裝；整段一次生成，語氣比較連貫 |
 | 使用者自己的複製聲音 | `narrate_clone.py`（Qwen3-TTS＋mlx-audio；逐塊 whisper 驗收、重抽） | 只複製使用者本人的聲音；咬字和口音比商用 TTS 差，先給使用者聽小樣 |
+| 當天 Gemini 次數不夠 | 已合成的塊存在 `audio/chunks/`，隔天接著跑會沿用；趕時間就先用 edge-tts 做草稿版，之後只換音檔重跑對齊 | 程式碼用 beat id，不用改 |
 | 先做無聲版 | 每句用「字數 ÷ 4.5 秒」估時長，手寫 `words.json` | 之後配音時重新對齊即可，程式碼不用改 |
 
 給 TTS 的 `narration.txt` 和字幕可以不同：大數字寫國字（「121 億」會被念成「121」）、百分比寫「百分之」、少見字和縮寫改成好念的寫法。合成完用 `asr_segments.py` 逐段聽一次，人名、專有名詞特別要抽聽。

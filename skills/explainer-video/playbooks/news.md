@@ -18,7 +18,7 @@
 | 週報 | 一週的市場或產業 | 大盤數字 → 拆成幾段 → 風暴中心的人 → 一個反直覺的問題 → 本週一句話 → 下週看點 |
 | 數據拆解 | 財報、統計、預算 | 成績單 → 拆成幾塊 → 哪些是本業、哪些不是 → 錢花去哪 → 兩派看法 |
 
-判斷不了時，問：觀眾看完要帶走的是「一個判斷」（解讀）、「一套規則」（一次看懂）、「一個人或一段經過」（故事），還是「一組數字」（週報、拆解）。
+判斷不了時，問：觀眾看完要帶走的是「一個判斷」（解讀）、「一套規則」（一次看懂）、「一個人或一段經過」（故事），還是「一組數字」（週報、拆解）。事件帶著數字時（財報一出股價大跌）：主角是**剛發生的事** → 解讀，數字當證據；主角是**那組數字本身**要拆開看 → 數據拆解。
 
 ## 1. 查證，產出 `claims.md`
 
@@ -28,7 +28,7 @@
 - 每一個會寫進稿子的說法，在 `claims.md` 列一列：編號、說法、**狀態**（官方／多家報導／單一報導／指控／傳聞／本片分析）、來源（媒體名稱、標題、日期、網址）。
 - 爭議性的說法要同時找**當事人的回應**。找不到回應就寫「沒有回應」，不要省略。
 - 日期換算成觀眾的時區時要註明（「美東時間 11 月 8 日」）。
-- 這一步抓不到來源的說法，就不進稿子。
+- 這一步抓不到來源的說法，就不進稿子。全自動模式下照砍，砍了什麼記在 `PROGRESS.md`；砍到骨架撐不起來就停下來回報，不要補假的。
 
 涉及真人私事、犯罪指控、間諜、疾病這類題目，先跟使用者確認要不要做、角度是什麼，再往下。這類片寫錯是名譽問題，不是錯字問題。
 
@@ -53,19 +53,19 @@ python3 "$SKILL_DIR/scripts/claims_check.py" script.md claims.md
 python3 "$SKILL_DIR/scripts/engage_check.py" script.md
 ```
 
-`claims_check.py` 列出：有數字或指控字眼卻沒標來源的句子、標了不存在的編號、狀態需要講出處卻沒講的句子。`engage_check.py` 檢查會不會太乾：核心問題在不在 60 秒內、章尾有沒有橋、大數字有沒有換算、翻轉的空窗多長、收尾有沒有日期和二選一題。一支被觀眾說「太乾」的片：0 個翻轉、最長 619 秒沒有轉折、5 個章尾都沒有橋。
+`claims_check.py` 列出：有數字或指控字眼卻沒標來源的句子、標了不存在的編號、狀態需要講出處卻沒講的句子。`engage_check.py` 檢查會不會太乾：核心問題在不在 60 秒內、章尾有沒有橋、大數字有沒有換算、翻轉的空窗多長、收尾有沒有日期和二選一題。它印的是提醒不是規則：每一條要嘛改稿，要嘛在 `PROGRESS.md` 寫一行為什麼保留。一支被觀眾說「太乾」的片：0 個翻轉、最長 619 秒沒有轉折、5 個章尾都沒有橋。
 
 ## 4. 素材清單 `assets.md`
 
-讀 [assets-and-rights.md](../references/assets-and-rights.md)。每張圖一列：要放在哪一句、從哪裡來、授權、要標的出處。**下載前先給使用者看清單**（檔名、來源、大小）。能自己畫的（時間線、圖表、流程、引言卡、貼文卡）一律自己畫，不截別人的圖。
+讀 [assets-and-rights.md](../references/assets-and-rights.md)。每張圖一列：要放在哪一句、從哪裡來、授權、要標的出處。**下載前先給使用者看清單**（檔名、來源、大小）；全自動模式下不下載別人的照片，只用自己畫的圖卡。能自己畫的（時間線、圖表、流程、引言卡、貼文卡）一律自己畫，不截別人的圖。
 
 ## 5. 製作階段：時事片要另外注意的
 
 回 [SKILL.md](../SKILL.md) 的製作階段，加上這些：
 
-**旁白**（[audio-pacing.md](../references/audio-pacing.md)）：停頓**短而密**（0.15～0.3 秒），**不能有全靜音**（底噪＋配樂），一次合成 100 字以上讓語氣連貫，旁白 −16 LUFS。曾有一版插長靜音停頓，被說「講話很卡」。給 TTS 的文字把大數字寫成國字（「一百二十一億元」），人名、專有名詞念完要抽聽（`asr_segments.py`）。分鏡用 `make_beats.py` 直接從 `script.md` 切，它同時產出 `narration.txt`（查證編號不念、不上字幕）。
+**旁白**（[audio-pacing.md](../references/audio-pacing.md)）：停頓**短而密**（0.15～0.3 秒），**不能有全靜音**（底噪＋配樂），一次合成 100 字以上讓語氣連貫，旁白 −16 LUFS。曾有一版插長靜音停頓，被說「講話很卡」。給 TTS 的文字把大數字寫成國字（「一百二十一億元」），人名、專有名詞念完要抽聽（`asr_segments.py`）。分鏡用 `make_beats.py` 直接從 `script.md` 切（`python3 "$SKILL_DIR/scripts/make_beats.py" script.md beats.json audio/narration.txt`），它同時產出給 TTS 的 `audio/narration.txt`（查證編號不念、不上字幕，大數字已轉國字）。
 
-**畫面**（[visual-grammar.md](../references/visual-grammar.md)）：把 `assets/news-kit/` 複製進 Remotion 專案的 `src/news/`，時間軸引擎用 `assets/stage/`（`useTrack`、`frameOf`）。元件和用途：
+**畫面**（[visual-grammar.md](../references/visual-grammar.md)）：先把 `assets/stage/` 複製進 Remotion 專案的 `src/stage/`（news-kit 引用它的時間軸引擎 `useTrack`、`frameOf`），再把 `assets/news-kit/` 複製進 `src/news/`；`example-Demo.tsx` 是範例，看完刪掉。時事片用系統粗黑體（PingFang TC／Noto Sans TC），不需要像素字型。元件和用途：
 
 | 這一刻要做的事 | 元件 |
 |---|---|
@@ -82,6 +82,6 @@ python3 "$SKILL_DIR/scripts/engage_check.py" script.md
 
 一句旁白換一個狀態，多用淡入和推近，少用硬切。**畫面要一直在動**：背景用 `KenBurns`／`MovingBg`，大字用 `Reveal`，換景用 `Scene`；目標畫面在動 ≥ 25％、明顯變化 ≥ 8 次／分、照片畫面 ≥ 50％（一版只有 6％、3.6 次，被說太乾）。
 
-**檢查**（[news-qa.md](../references/news-qa.md)）：`claims_check.py` 無錯誤；把 `script.md` 交給一個沒看過資料的 subagent 盲讀，請它挑「哪一句聽起來像事實但其實是推測」；`assets.md` 每一列都有授權或「自己畫的」；`audio_check.py` 在目標範圍內；`video_metrics.py` 對照上面的目標。
+**檢查**（[news-qa.md](../references/news-qa.md)）：`claims_check.py` 再跑一次無錯誤（稿子在製作中常被改）；把 `script.md` 交給一個沒看過資料的 subagent 盲讀，請它挑「哪一句聽起來像事實但其實是推測」；`assets.md` 每一列都有授權或「自己畫的」；`audio_check.py` 在目標範圍內；`beat_stills.py` 聯絡表看文字沒被裁切、出處小字看得到；`video_metrics.py` 對照上面的目標。
 
-**上架包**（[news-publish.md](../references/news-publish.md)）：標題、說明欄（摘要、留言區問題、章節時間、資料來源、圖片來源、免責聲明）、縮圖文字。上傳由使用者自己按。
+**上架包**（[news-publish.md](../references/news-publish.md)）：標題、說明欄（摘要、留言區問題、章節時間、資料來源、圖片來源、免責聲明）、縮圖文字。章節時間用 `python3 "$SKILL_DIR/scripts/chapter_times.py" timeline.json` 從每章第一拍算出來，章節卡（`ChapterCard`）也放在同一拍。上傳由使用者自己按。

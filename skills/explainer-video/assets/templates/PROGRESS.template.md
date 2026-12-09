@@ -37,7 +37,7 @@
 - [ ] script.md；claims_check.py 無錯誤；engage_check.py 看過
 - [ ] 盲讀（沒看過資料的 subagent 挑「像事實的推測」）
 - [ ] assets.md，下載前給使用者看
-- [ ] 之後跳到 Phase 4
+- [ ] 之後跳到 Phase 4（make_beats.py 從 script.md 切分鏡，不走 Phase 1～3）
 
 ## Phase 1 教學設計（概念型）
 - [ ] 選講法風格檔、決定招牌句
@@ -62,6 +62,7 @@
 
 ## Phase 4 旁白與對齊
 - [ ] narration.txt（給 TTS 的版本：大數字國字、百分之）
+- [ ] 時事片：make_beats.py → beats.json、audio/narration.txt
 - [ ] 旁白音檔（narrate_gemini.py 先 --dry-run 看呼叫次數）
 - [ ] audio_check.py 在目標範圍內；asr_segments.py 抽聽人名、專有名詞
 - [ ] 配樂底（music_bed.py）＋ sidechain 混音
@@ -78,7 +79,7 @@
 - [ ] beat_stills 聯絡表檢查完
 - [ ] 同步與文字檢查
 - [ ] video_metrics.py：畫面在動 ≥ 25％、變化 ≥ 8 次／分
-- [ ] 時事片：publish.md（標題、說明欄、章節、來源、免責）
+- [ ] 時事片：publish.md（標題、說明欄、章節時間用 chapter_times.py 算、來源、免責）
 - [ ] 成片（使用者要求時）
 
 ## 決策紀錄

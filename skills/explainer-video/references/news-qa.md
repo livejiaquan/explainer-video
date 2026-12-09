@@ -16,7 +16,7 @@
 
 ## 聲音
 
-- [ ] `python3 "$SKILL_DIR/scripts/audio_check.py" audio/narration.wav --text narration.txt`：語速 3.8～4.4 字／秒、0.35 秒以上的長停頓每分鐘不超過 6 次、旁白約 −16 LUFS（目標值見 audio-pacing.md；成片有配樂會量得偏少，量旁白音檔最準）。
+- [ ] `python3 "$SKILL_DIR/scripts/audio_check.py" audio/narration.wav --text narration.txt`：語速在目標範圍（預設 3.8～4.4 字／秒；參考頻道 3.7～5.9 都有，快不是問題，卡才是）、0.35 秒以上的長停頓每分鐘不超過 6 次、旁白 −16 LUFS 上下 2（成片約 −15）。目標值以 audio-pacing.md 為準；成片有配樂會把停頓量得偏少，量旁白音檔最準。
 - [ ] 人名、地名、公司名念對了（whisper 辨識結果對不上的地方，請使用者聽）。
 
 ## 畫面
@@ -24,4 +24,4 @@
 - [ ] `python3 "$SKILL_DIR/scripts/beat_stills.py"` 聯絡表：文字沒有被裁切或擠出框，出處小字看得到。
 - [ ] 大標和照片沒有打架（照片有壓暗）。
 - [ ] 章節卡和說明欄的章節時間一致。
-- [ ] `python3 "$SKILL_DIR/scripts/video_metrics.py" <成片>`：畫面在動 ≥ 25％、明顯變化 ≥ 8 次／分、照片畫面 ≥ 50％、最小聲不低於 −60 dB。
+- [ ] `python3 "$SKILL_DIR/scripts/video_metrics.py" <成片>`：畫面在動 ≥ 25％、明顯變化 ≥ 8 次／分、照片畫面 ≥ 50％、5％ 最小聲在 −30～−40 dB（旁白單獨量時停頓裡 ≥ −45 dB），全片不能出現 −60 dB 以下的全靜音洞。

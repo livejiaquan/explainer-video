@@ -8,7 +8,7 @@ Remotion 本身的寫法照官方 `remotion-best-practices`。這份文件只講
 cp -R "$SKILL_DIR/assets/stage" src/stage
 ```
 
-字型放到 `public/fonts/`（像素風預設用 Fusion Pixel 12px 台灣字形，OFL 授權）：
+像素風（概念型預設）才需要下載字型，時事片用系統黑體就好。字型放到 `public/fonts/`（Fusion Pixel 12px 台灣字形，OFL 授權）：
 
 ```bash
 gh release download -R TakWolf/fusion-pixel-font -p 'fusion-pixel-font-12px-proportional-otf.woff2-*.zip'

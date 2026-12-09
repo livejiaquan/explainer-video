@@ -67,6 +67,6 @@ python3 "$SKILL_DIR/scripts/narrative_check.py" beats.json --title "影片標題
 
 分鏡過了，回 [SKILL.md](../SKILL.md) 的製作階段。這類片的製作階段要注意：
 
-- **旁白**：給 TTS 的 `narration.txt` 從 `beats.json` 的 `text` 欄組回段落（去掉 `{}` 強調標記）。
+- **旁白**：給 TTS 的 `audio/narration.txt` 從 `beats.json` 的 `text` 欄組回段落（去掉 `{}` 強調標記；大數字寫國字）。
 - **畫面**：視覺風格預設像素風（[style-kit.md](../references/style-kit.md)），推導步驟對應的畫面做法見 teaching-moves.md 的「推導步驟對應的畫面」；完整範例在 [examples/layers-scene.tsx](../examples/layers-scene.tsx)。
 - **檢查**：用 `timeline.json` 再跑一次 `narrative_check.py --timeline timeline.json`，確認每個概念的真實秒數；其餘照 [qa-checklist.md](../references/qa-checklist.md)。

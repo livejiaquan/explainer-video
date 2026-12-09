@@ -67,7 +67,7 @@
 ## 檢查
 
 ```bash
-python3 scripts/engage_check.py script.md
+python3 "$SKILL_DIR/scripts/engage_check.py" script.md
 ```
 
 會檢查：核心問題有沒有在 60 秒內、每章結尾有沒有橋、大數字後兩句內有沒有換算、翻轉的間隔、收尾有沒有日期和二選一題。這些是提醒，不是規則；最後還是要念一遍，問自己「聽到這裡，我想知道下一句嗎？」

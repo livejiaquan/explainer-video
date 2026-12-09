@@ -182,6 +182,10 @@ def main():
     todo = [i for i in range(len(plan)) if (i + 1) in redo or not (cdir / f'{i + 1:02d}.wav').exists()]
     total_units = sum(units(c) for c, _ in plan)
     print(f'{len(plan)} 塊、{total_units} 字、預估 {total_units / 4.5 / 60:.1f} 分鐘；這次要呼叫 {len(todo)} 次（其餘沿用 chunks/）')
+    if a.whisper and not Path(a.whisper).exists():
+        print(f'警告：找不到 whisper 模型 {a.whisper}，真的跑會失敗', file=sys.stderr)
+    if not os.environ.get('GEMINI_API_KEY') and not Path(a.key_file).expanduser().exists():
+        print(f'警告：找不到 API key（環境變數 GEMINI_API_KEY 或 {a.key_file}）', file=sys.stderr)
     if a.dry_run:
         for i, (c, pause) in enumerate(plan):
             print(f'  {i + 1:02d} [{units(c):3d} 字{"，⏸" if pause is True else "，段尾" if pause == "para" else ""}] {c[:40]}…')

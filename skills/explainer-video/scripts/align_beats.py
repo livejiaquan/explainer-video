@@ -159,7 +159,7 @@ def main():
         ti = find_word(b.get('trigger'), '觸發詞')
         cues = {c['name']: stream[find_word(c['word'], f'cue {c["name"]}')][1] for c in b.get('cues', [])}
         beats.append({'id': b['id'], 'text': b['text'], 't_start': stream[s][1], 't_trigger': stream[ti][1],
-                      't_cues': cues, 'move': b.get('move', '')})
+                      't_cues': cues, 'move': b.get('move', ''), 'section': b.get('section', '')})
 
     last_end = stream[-1][2]
     out = []
@@ -168,6 +168,8 @@ def main():
         trigger = max(0, round(b['t_trigger'] * fps) + args.trigger_offset)
         nxt = round(beats[i + 1]['t_start'] * fps) if i + 1 < len(beats) else round(last_end * fps)
         item = {'id': b['id'], 'text': b['text'], 'start': start, 'trigger': trigger, 'end': max(nxt, start + 1)}
+        if b.get('section'):
+            item['section'] = b['section']
         if b['t_cues']:
             item['cues'] = {k: max(0, round(v * fps) + args.trigger_offset) for k, v in b['t_cues'].items()}
         if 'M11' in (b['move'] or ''):
